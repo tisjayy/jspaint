@@ -1,0 +1,17 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://www.jyptl.com https://jay-patel-os.vercel.app http://localhost:* https://localhost:*"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "ALLOW-FROM https://www.jyptl.com"
+        }
+      ]
+    }
+  ]
+}

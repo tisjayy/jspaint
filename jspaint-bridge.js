@@ -165,7 +165,22 @@
     window.parent.postMessage(msg, '*');
   }
 
+  // Origins allowed to send commands to this bridge.
+  const ALLOWED_ORIGINS = new Set([
+    'https://www.jyptl.com',
+    'https://jay-patel-os.vercel.app',
+  ]);
+
+  function isAllowedOrigin(origin) {
+    if (ALLOWED_ORIGINS.has(origin)) return true;
+    if (/^https?:\/\/localhost(:\d+)?$/.test(origin)) return true;
+    return false;
+  }
+
   function onMessage(event) {
+    // Guard: reject messages from untrusted origins.
+    if (!isAllowedOrigin(event.origin)) return;
+
     // Guard: only handle our namespaced message types.
     // Do NOT use `event.source !== window.parent` — cross-origin Window
     // reference equality is unreliable and causes silent timeouts.
